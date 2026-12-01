@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모닝 브리핑 2026-12-01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--line:#2a3240;--text:#e6edf3;--muted:#8b98ad;--up:#00C896;--down:#FF4D6D;--flat:#6b7a99;--accent:#4C9AFF;--warn:#F5A623}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6}
+.num{font-family:'DM Mono',ui-monospace,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header h1{font-weight:900;font-size:28px;margin:4px 0}
+header .when{color:var(--muted);font-size:13px}
+.risk{margin:12px 0;padding:12px 14px;border:1px solid var(--warn);background:rgba(245,166,35,.08);border-radius:10px}
+.risk b{color:var(--warn)}
+.navnote{color:var(--muted);font-size:12px;margin-top:6px}
+.tab-bar{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab-btn{flex:1;min-width:110px;background:var(--card);color:var(--muted);border:1px solid var(--line);padding:10px 8px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab-btn.active{color:#fff;border-color:var(--accent);background:rgba(76,154,255,.15)}
+.tab-content{display:none;padding-top:8px}
+.tab-content.active{display:block}
+h2.sec{font-size:18px;font-weight:900;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3.wsec{font-size:15px;margin:20px 0 8px;color:var(--accent)}
+h4{margin:0 0 8px;font-size:15px}
+h4.sub-h{margin:16px 0 8px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mgrid.idx{grid-template-columns:repeat(4,1fr)}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.mname{color:var(--muted);font-size:12px}
+.mval{font-size:22px;font-weight:700;margin:2px 0}
+.chg{font-size:13px;font-weight:700}
+.sub{color:var(--muted);font-size:12px}
+.note{color:#6e7b91;font-size:11px;margin-top:4px}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;margin:4px 0}
+.badge.neutral{background:#2a3240;color:#cfd6e2}
+.badge.high{background:rgba(255,77,109,.18);color:var(--down)}
+.badge.mid{background:rgba(245,166,35,.18);color:var(--warn)}
+.badge.low{background:rgba(0,200,150,.15);color:var(--up)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card p{margin:6px 0}
+.src{color:#6e7b91;font-size:11px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;background:var(--card2)}
+table.kv th{width:110px;white-space:nowrap}
+ul.plain{margin:6px 0;padding-left:18px}
+ul.plain li{margin:4px 0}
+ol.ten{margin:4px 0;padding-left:20px}
+ol.ten li{margin:6px 0}
+.lead{background:var(--card);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px}
+.sec-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
+.reps{color:var(--muted);font-size:12px;margin:4px 0}
+.flow{font-size:12px;color:var(--muted)}
+.gauge{height:6px;background:#2a3240;border-radius:4px;margin-top:4px;overflow:hidden}
+.gauge div{height:100%;background:var(--up)}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.bcard .num{font-weight:700}
+.btxt{font-size:12px;color:var(--muted);margin-top:4px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.whead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.wname{font-weight:700}
+.wcode{color:var(--muted);font-size:11px}
+.wprice{font-size:13px;font-weight:700;text-align:right}
+ul.news{list-style:none;padding:0;margin:0}
+ul.news li{font-size:12.5px;margin:5px 0;word-break:keep-all;overflow-wrap:anywhere}
+ul.news li.none{color:var(--flat)}
+.tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.tag.pos{background:rgba(0,200,150,.15);color:var(--up)}
+.tag.neg{background:rgba(255,77,109,.15);color:var(--down)}
+.tag.neu{background:#2a3240;color:#cfd6e2}
+.warn{font-size:11.5px;color:var(--warn);margin-bottom:4px}
+.deep{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.deep p{margin:8px 0}
+.tens .card{background:var(--card)}
+footer{color:#6e7b91;font-size:11.5px;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+@media (max-width:900px){.mgrid,.mgrid.idx,.bgrid{grid-template-columns:repeat(2,1fr)}.grid3,.wgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid2,.grid3,.wgrid{grid-template-columns:1fr}}
+@media (max-width:480px){.mgrid,.mgrid.idx,.bgrid,.grid2,.grid3,.wgrid{grid-template-columns:1fr}.mcard,.card,.wcard,.bcard{width:100%}header h1{font-size:22px}table.kv th{width:auto;white-space:normal}.tab-btn{font-size:13px;min-width:96px}}
+</style></head><body><div class="wrap">
+<header>
+<div class="when">2026년 12월 1일 (화) · 미국 11/30(월) 마감 · 한국 12/1(화) 오전</div>
+<h1>📊 모닝 브리핑</h1>
+<div class="risk"><b>⚠ 핵심 리스크</b><br>
+① <b>12/4 美 고용 → 12/9 FOMC</b>: 25bp 인상 약 95% 반영, 1월 연속 인상까지 가격에 반영 — '비둘기파적 인상'이냐가 바닥 확인의 분수령<br>
+② <b>젠슨 황 청문회(12/1 하원 비공개·12/3 상원 공개)</b> + <b>증안펀드 발동 기준 '미정'</b> — 기대감으로 오른 지수가 실제 집행·규제 뉴스에 흔들릴 수 있음</div>
+<div class="navnote">📌 요청하신 6개 심층 주제(증안펀드·엔비디아/나스닥·12월 전망·월가/MS/한경 10선·두산에너빌리티)는 <b>'📈 증시 시황' 탭 하단 S-10</b>에 있습니다.</div>
+</header>
+<div class="tab-bar">
+<button class="tab-btn active" onclick="switchTab('macro', this)">🌐 글로벌 매크로</button>
+<button class="tab-btn" onclick="switchTab('market', this)">📈 증시 시황</button>
+<button class="tab-btn" onclick="switchTab('watchlist', this)">⭐ 워치리스트</button>
+</div>
+
+<div id="tab-macro" class="tab-content active">
+<h2 class="sec">M-1 글로벌 매크로 지표</h2>
+<h4 class="sub-h">통화</h4><div class="mgrid"><div class="mcard"><div class="mname">달러인덱스(DXY)</div><div class="mval num">104.19</div><div class="chg up">▲ 0.14%</div><div class="sub">11월 약 +2.2%, 20개월 고점권</div><div class="note">글로벌이코노믹(로이터)</div></div><div class="mcard"><div class="mname">원/달러</div><div class="mval num">1,325.40</div><div class="chg down">▼ 0.12%</div><div class="sub">11/30 종가 1,324.8원(-13.1원)</div><div class="note">사용자 캡처 · 재경일보</div></div><div class="mcard"><div class="mname">달러/엔</div><div class="mval num">159.68</div><div class="chg flat">전일대비 정보없음</div><div class="sub">160엔 개입 경계선 근접</div><div class="note">글로벌이코노믹</div></div><div class="mcard"><div class="mname">유로/달러</div><div class="mval num">정보없음</div></div></div>
+<h4 class="sub-h">원자재</h4><div class="mgrid"><div class="mcard"><div class="mname">WTI</div><div class="mval num">$82.63</div><div class="chg up">▲ 0.28%</div><div class="sub">브렌트 약 $96 부근 · 중동 원유 수출 회복에 6월 이후 첫 월간 하락</div><div class="note">사용자 캡처 · Eurasia Biz News · 뉴스핌</div></div><div class="mcard"><div class="mname">구리 (닥터코퍼)</div><div class="mval num">정보없음</div><div class="sub">경기 선행지표 — 오르면 경기 확장 기대</div></div><div class="mcard"><div class="mname">천연가스</div><div class="mval num">정보없음</div></div><div class="mcard"><div class="mname">금</div><div class="mval num">$3,606.50</div><div class="chg down">▼ 0.86%</div><div class="sub">11월 약세(달러 강세)</div><div class="note">사용자 캡처</div></div></div>
+<h4 class="sub-h">금리</h4><div class="mgrid"><div class="mcard"><div class="mname">미 국채 10년물</div><div class="mval num">4.960%</div><div class="chg up">▲ 0.68%</div><div class="sub">11/27 4.94%</div><div class="note">사용자 캡처 · Rapunzl</div></div><div class="mcard"><div class="mname">미 국채 2년물</div><div class="mval num">정보없음</div></div><div class="mcard"><div class="mname">장단기 금리차(10Y-2Y)</div><div class="mval num">정보없음</div><div class="sub">2년물 미확인으로 산출 불가</div></div><div class="mcard"><div class="mname">한국 국채 10년물</div><div class="mval num">3.824%</div><div class="chg down">▼ 0.42%</div><div class="note">사용자 캡처</div></div></div>
+<h2 class="sec">M-2 국가별 정책 및 정치</h2>
+<div class="grid2">
+<div class="card "><h4>🇺🇸 연준(Fed)</h4><p>2026년 9월 2023년 이후 첫 인상을 단행했고, 12/8~9 FOMC에서 25bp 인상 확률 약 95%가 반영돼 있습니다. 월러 이사는 12월 인상(더 큰 폭 가능성까지)을 지지했습니다. 의장은 케빈 워시, 현재 블랙아웃 기간.</p><p class='src'>[Options Oracle·Kalkine·Longbridge·Investing.com]</p></div>
+<div class="card "><h4>🇰🇷 한국은행</h4><p>11/26 기준금리 3.00%→<b>3.25%</b> 인상(7·8월에 이어 올해 세 번째). 5명 찬성, 황건일·이수형 위원 동결 소수의견. 성장률 전망 2026년 3.9%·2027년 4.1%로 대폭 상향.</p><p class='src'>[한국은행 통화정책방향·서울신문]</p></div>
+<div class="card "><h4>🇯🇵 일본은행(BOJ)</h4><p>12월 금리 인상 가능성을 강하게 시사 — 엔화 159~160엔대에서 외환 개입 경계.</p><p class='src'>[글로벌이코노믹(로이터)]</p></div>
+<div class="card "><h4>🇪🇺 ECB</h4><p>정보없음</p></div>
+</div>
+<h4 class="sub-h">재정정책</h4>
+<ul class="plain">
+<li>🇰🇷 증권시장안정펀드: 11/30 기존 약정 10조7,600억원 납입 개시, 20조원대 증액 거론, 출자기관 건전성·유동성 규제 완화 검토 <span class="src">[이데일리·네이트]</span></li>
+<li>🇰🇷 반도체 호황으로 세수는 늘었지만 산업생산·소비·투자는 모두 감소 <span class="src">[재경일보]</span></li>
+</ul>
+<h4 class="sub-h">지정학·공급망</h4>
+<div class="tw"><table><thead><tr><th>이슈</th><th>내용</th><th>리스크</th></tr></thead><tbody>
+<tr><td>엔비디아 칩 중국 유입·청문회</td><td>젠슨 황 12/1 하원 비공개, 12/3 상원 은행위 공개 청문회. 백악관 "첨단 반도체 中 유입 사실이면 수출통제 강화" <span class="src">[ZDNet·아주경제]</span></td><td><span class="badge high">HIGH</span></td></tr>
+<tr><td>미·이란 전쟁·중동</td><td>중동 원유 수출 회복으로 유가가 6월 이후 첫 월간 하락. 모건스탠리는 중동 긴장을 한국 증시 변수로 지목 <span class="src">[뉴스핌·스페셜타임스]</span></td><td><span class="badge mid">MID</span></td></tr>
+<tr><td>미국 데이터센터 규제·반발</td><td>전력기기·AI 인프라주 급락 배경으로 거론 <span class="src">[한국경제·Motley Fool]</span></td><td><span class="badge mid">MID</span></td></tr>
+<tr><td>희토류 공급망</td><td>태국, 미얀마 희토류 광산향 채굴 화학품 차단 추진 <span class="src">[24/7 Wall St.]</span></td><td><span class="badge low">LOW</span></td></tr>
+</tbody></table></div>
+
+<h2 class="sec">M-3 실물 경제 사이클</h2><div class="tw"><table><thead><tr><th>구분</th><th>지표</th><th>최신치</th><th>비고/출처</th></tr></thead><tbody><tr><td>물가</td><td>미국 CPI</td><td>약 4% (정확한 수치 정보없음)</td><td>RSM 브루수엘라스 발언 · Eurasia Biz News</td></tr><tr><td>물가</td><td>미국 PPI</td><td>정보없음</td><td></td></tr><tr><td>물가</td><td>ISM 제조업 가격지수</td><td>예상 71.1 / 이전 75.2</td><td>12/1(현지) 발표 · Investing.com</td></tr><tr><td>고용</td><td>미국 실업률</td><td>약 4% 부근</td><td>RSM 발언 · 11월 고용은 12/4 발표</td></tr><tr><td>고용</td><td>비농업 신규고용</td><td>정보없음</td><td>약 11.5만명 상회 시 매파 경로 · Investing.com</td></tr><tr><td>생산·소비</td><td>시카고 PMI</td><td>57.4 (예상 55.0)</td><td>Eurasia Biz News</td></tr><tr><td>생산·소비</td><td>중국 PMI</td><td>정보없음</td><td></td></tr><tr><td>무역</td><td>한국 11월 수출</td><td>1,216.4억달러 (+100.2%)</td><td>월간 역대 최대 · 산업통상부</td></tr><tr><td>무역</td><td>한국 11월 반도체 수출</td><td>629.8억달러 (+264.9%)</td><td>수출 비중 51.8% · 산업통상부</td></tr><tr><td>무역</td><td>한국 11월 무역수지</td><td>+486.1억달러</td><td>MTN</td></tr><tr><td>생산</td><td>한국 산업생산·소비·투자</td><td>모두 감소</td><td>재경일보</td></tr></tbody></table></div>
+<h2 class="sec">M-4 산업 및 기술 트렌드</h2><div class="grid2">
+<div class="card "><h4>🤖 AI → 실물경제</h4><p>11월 AI 수익성·자금조달 우려로 급락 후 저가매수 반등. 앤트로픽 상장 후 +15.86% 최고가, 코어위브 대출 초과수요 등 인프라 수요 신호 <span class='src'>[데일리안·한국경제]</span></p></div>
+<div class="card "><h4>💾 반도체 공급망</h4><p>HBM·데이터센터용 eSSD 수요로 한국 반도체 수출 석 달 연속 500억달러 초과. KB증권 "내년에도 메모리 공급 부족" <span class='src'>[일간투데이·한국경제]</span></p></div>
+<div class="card "><h4>⚡ 에너지 전환·전력</h4><p>AI 데이터센터 전력 수요로 가스터빈·가스복합 발주 지속(두산에너빌리티 올해 가스복합 6건 약 4.37조원). 반면 미국 데이터센터 규제 우려가 전력기기주 변동성 확대 <span class='src'>[경남신문·한국경제]</span></p></div>
+<div class="card "><h4>🏠 부동산·신용</h4><p>한국은행 "금융안정 측면의 리스크도 지속" — 인상 근거로 언급. 세부 가계부채 지표는 정보없음 <span class='src'>[한국은행]</span></p></div>
+</div>
+<h2 class="sec">M-5 경제 캘린더</h2><div class="tw"><table><thead><tr><th>날짜(현지)</th><th>국가</th><th>이벤트</th><th>예상/비고</th><th>중요도</th></tr></thead><tbody><tr><td>12/1(화)</td><td>🇺🇸</td><td>ISM 제조업·가격지수</td><td>가격지수 예상 71.1</td><td>⭐⭐⭐</td></tr><tr><td>12/1(화)</td><td>🇺🇸</td><td>젠슨 황 하원 비공개 증언</td><td>외교위·중국특위 주도</td><td>⭐⭐⭐</td></tr><tr><td>12/3(목)</td><td>🇺🇸</td><td>젠슨 황 상원 은행위 공개 청문회</td><td>대중 수출통제 준수 여부</td><td>⭐⭐⭐</td></tr><tr><td>이번 주</td><td>🇺🇸</td><td>마벨·세일즈포스·옥타·달러제너럴 실적</td><td></td><td>⭐⭐</td></tr><tr><td>12/4(금)</td><td>🇺🇸</td><td>11월 비농업고용·실업률</td><td>FOMC 전 마지막 고용지표</td><td>⭐⭐⭐</td></tr><tr><td>12/8~9</td><td>🇺🇸</td><td>FOMC</td><td>25bp 인상 약 95% 반영, 점도표 주목</td><td>⭐⭐⭐</td></tr><tr><td>12월 후반</td><td>🇺🇸</td><td>마이크론 실적</td><td>메모리 수요·가격 확인</td><td>⭐⭐</td></tr><tr><td>12월</td><td>🇯🇵</td><td>BOJ 금융정책회의</td><td>인상 시사</td><td>⭐⭐</td></tr><tr><td>2027년 1월</td><td>🇰🇷</td><td>삼성전자·SK하이닉스 실적, 삼성 추가 주주환원 결정</td><td></td><td>⭐⭐⭐</td></tr></tbody></table></div>
+</div>
+
+<div id="tab-market" class="tab-content">
+<h2 class="sec">S-1 한눈에 보기</h2><div class="mgrid idx"><div class="mcard"><div class="mname">S&P500</div><div class="mval num">7,344.73</div><div class="chg up">▲ 0.65%</div><div class="note">캡처·뉴스핌</div></div><div class="mcard"><div class="mname">나스닥</div><div class="mval num">24,479.21</div><div class="chg up">▲ 1.45%</div><div class="note">캡처·뉴스핌</div></div><div class="mcard"><div class="mname">다우</div><div class="mval num">50,823.73</div><div class="chg up">▲ 0.10%</div><div class="note">캡처·글로벌경제신문</div></div><div class="mcard"><div class="mname">코스피</div><div class="mval num">5,310.78</div><div class="chg up">▲ 1.72%</div><div class="sub">장중 고가 5,324.42 · 12/1 10시대 캡처</div><div class="note">캡처</div></div><div class="mcard"><div class="mname">코스닥</div><div class="mval num">740.02</div><div class="chg up">▲ 0.47%</div><div class="note">캡처</div></div><div class="mcard"><div class="mname">원/달러</div><div class="mval num">1,325.40</div><div class="chg down">▼ 0.12%</div><div class="note">캡처</div></div><div class="mcard"><div class="mname">필라델피아 반도체</div><div class="mval num">9,438.71</div><div class="chg up">▲ 2.74%</div><div class="note">캡처</div></div><div class="mcard vix"><div class="mname">VIX <span class="sub">공포지수 — 시장 변동성 심리 지표</span></div>
+<div class="mval num">21.96</div><div class="chg down">▼ 7.77%</div>
+<span class="badge neutral">⚪ 중립</span><div class="sub">정상 변동성 범위(15~40). 톰 리: 20 아래로 내려가면 반등 전망 뒷받침</div><div class="note">사용자 캡처 · 토큰포스트</div></div></div>
+<h2 class="sec">S-2 주요 이슈</h2><div class="grid2">
+<div class="card "><h4>정책</h4><p>🇰🇷 증안펀드 납입 개시·증액 추진 / 한은 3.25% 인상 · 🇺🇸 12/9 FOMC 인상 거의 기정사실화 <span class='src'>[이데일리·한국은행·Options Oracle]</span></p></div>
+<div class="card "><h4>실적·수출</h4><p>🇰🇷 11월 수출 1,216억달러 역대 최대 · 🇺🇸 이번 주 마벨·세일즈포스 실적, 12월 후반 마이크론 <span class='src'>[산업통상부·Options Oracle·EBN]</span></p></div>
+<div class="card "><h4>지정학·규제</h4><p>엔비디아 청문회(12/1·12/3), 중국 칩 유입 의혹 시 수출통제 강화 가능성 <span class='src'>[아주경제]</span></p></div>
+<div class="card "><h4>수급 이벤트</h4><p>MSCI 정기변경 12/1 적용(SK하이닉스 비중 확대) — 11/30 외국인 매수의 절반가량이 MSCI 일정 관련 <span class='src'>[헤럴드경제·이슈온]</span></p></div>
+</div>
+<h2 class="sec">S-3 미국 증시</h2><p class="lead">AI 관련 기술주에 저가매수가 이어지며 3대 지수가 동반 상승했습니다. 다만 11월 전체로는 3대 지수 모두 하락했고, 금리 인상 전망과 AI 투자 수익성 우려가 남아 있습니다.</p>
+<ul class="plain">
+<li>앤트로픽 +15.86%로 최고가 마감, 알파벳 7%대 급등 <span class="src">[데일리안·글로벌경제신문]</span></li>
+<li>엔비디아 +1.37% — 지난주 젠슨 황 복귀로 20% 가까이 급등 후 숨고르기 <span class="src">[진일보(연합)]</span></li>
+<li>마이크론 +6.73%·브로드컴 +3.83%, 필라델피아 반도체 +2.74% <span class="src">[진일보(연합)]</span></li>
+<li>사이버보안 급등: 팔로알토 +10.1% <span class="src">[StockAnalysis]</span></li>
+<li>코어위브 +8.63%, 네비우스 +6.56%, 샌디스크 +5.24% <span class="src">[굿모닝경제]</span></li>
+<li>투자자 관심: 젠슨 황 의회 출석, 11월 고용보고서 <span class="src">[진일보(연합)]</span></li>
+</ul>
+<h2 class="sec">S-4 한국 증시</h2><p class="lead">코스피는 11/30 증안펀드 기대와 외국인 매수로 6% 넘게 급등해 5,221.17로 마감했고, 12/1에는 1%대 상승 출발 후 장중 5,324까지 올랐다가 기관 매도로 상승폭을 일부 반납했습니다(10시대 캡처 5,310.78).</p>
+<ul class="plain">
+<li>11/30 코스피 +6.21%(5,221.17), 코스닥 +3.89%(736.55), 장중 매수 사이드카 <span class="src">[재경일보]</span></li>
+<li>11/30 외국인 정규장 2조8,952억원 순매수 — SK하이닉스 1조3,741억원, 삼성전자 9,484억원 집중, 절반은 MSCI 일정 <span class="src">[이슈온]</span></li>
+<li>원/달러 11/30 13.1원 내린 1,324.8원 마감 <span class="src">[재경일보]</span></li>
+<li>11월 수출 1,216.4억달러, 반도체 629.8억달러 — 모두 월간 역대 최대 <span class="src">[한국경제]</span></li>
+<li>삼성 휴머노이드 공개 기대에 로봇주 급등(KH바텍 +23%, 삼현 +17% 장중) <span class="src">[뉴스핌]</span></li>
+<li>올해 코스피 사이드카 61회(매수 29·매도 32) 발동 — 변동성 극심 <span class="src">[파이낸셜뉴스(뉴스1)]</span></li>
+</ul>
+<h2 class="sec">S-5 섹터별 동향</h2><div class="grid3"><div class="card"><h4>반도체</h4><div class="sec-row"><span>🇰🇷 <span class='up'>SK하이닉스 ▲3.48%</span></span><span>🇺🇸 <span class='up'>SOX ▲2.74%</span></span></div>
+<div class="reps">삼성전자 ▲0.94% · 마이크론 ▲6.73% · 브로드컴 ▲3.83%</div><p>수출 역대 최대 + 미국 AI 반도체 반등 + MSCI 비중 확대 <span class='src'>[한국경제·연합]</span></p>
+<div class="flow"><span>외국인 수급: ▲순매수(11/30 반도체 집중)</span><div class="gauge"><div style="width:85%"></div></div></div></div><div class="card"><h4>2차전지</h4><div class="sec-row"><span>🇰🇷 <span class='up'>엘앤에프 ▲2.40%</span></span><span>🇺🇸 정보없음</span></div>
+<div class="reps">한중엔시에스 ▲2.16%</div><p>북미 ESS 수요 기대 <span class='src'>[한국경제]</span></p>
+<div class="flow"><span>외국인 수급: 정보없음</span><div class="gauge"><div style="width:0%"></div></div></div></div><div class="card"><h4>자동차</h4><div class="sec-row"><span>🇰🇷 <span class='down'>현대차 ▼0.09%</span></span><span>🇺🇸 정보없음</span></div>
+<div class="reps">현대차2우B ▼2.75%</div><p>11/30 +4.83% 급등 후 숨고르기 <span class='src'>[인베스팅닷컴]</span></p>
+<div class="flow"><span>외국인 수급: 정보없음</span><div class="gauge"><div style="width:0%"></div></div></div></div><div class="card"><h4>금융</h4><div class="sec-row"><span>🇰🇷 <span class='up'>KB금융 ▲4.13%</span></span><span>🇺🇸 정보없음</span></div>
+<div class="reps">삼성생명 강세(장중)</div><p>증안펀드 기대·고배당 방어주 선호 <span class='src'>[스페셜타임스·한국경제]</span></p>
+<div class="flow"><span>외국인 수급: 정보없음</span><div class="gauge"><div style="width:0%"></div></div></div></div><div class="card"><h4>로봇</h4><div class="sec-row"><span>🇰🇷 <span class='up'>삼현 ▲1.02%</span></span><span>🇺🇸 정보없음</span></div>
+<div class="reps">현대무벡스 ▲0.56%</div><p>삼성 휴머노이드 공개 기대(11/30) <span class='src'>[뉴스핌]</span></p>
+<div class="flow"><span>외국인 수급: 정보없음</span><div class="gauge"><div style="width:0%"></div></div></div></div><div class="card"><h4>우주</h4><div class="sec-row"><span>🇰🇷 정보없음</span><span>🇺🇸 <span class='up'>Planet Labs ▲4.91%</span></span></div>
+<div class="reps">Rocket Lab 정보없음</div><p>급등 사유 미확인</p>
+<div class="flow"><span>외국인 수급: 정보없음</span><div class="gauge"><div style="width:0%"></div></div></div></div><div class="card"><h4>AI·소프트웨어</h4><div class="sec-row"><span>🇰🇷 <span class='flat'>SK텔레콤 0.00%</span></span><span>🇺🇸 <span class='up'>앤트로픽 ▲15.86%</span></span></div>
+<div class="reps">알파벳 7%대 · 팔로알토 ▲10.1%</div><p>AI 저가매수·사이버보안 랠리 <span class='src'>[데일리안·StockAnalysis]</span></p>
+<div class="flow"><span>외국인 수급: 정보없음</span><div class="gauge"><div style="width:0%"></div></div></div></div><div class="card"><h4>방산</h4><div class="sec-row"><span>🇰🇷 <span class='up'>한화에어로 ▲2.06%</span></span><span>🇺🇸 정보없음</span></div>
+<div class="reps"></div><p>K9 정밀신관 1,700억 계약, 기관 7일 순매수 <span class='src'>[글로벌이코노믹·뉴스핌]</span></p>
+<div class="flow"><span>외국인 수급: 정보없음(기관 순매수)</span><div class="gauge"><div style="width:0%"></div></div></div></div><div class="card"><h4>바이오</h4><div class="sec-row"><span>🇰🇷 <span class='up'>에이비엘 ▲1.00%</span></span><span>🇺🇸 정보없음</span></div>
+<div class="reps">리가켐바이오 ▼1.88%</div><p>11/27 항암 신약주 급등 후 엇갈림 <span class='src'>[메디코파마]</span></p>
+<div class="flow"><span>외국인 수급: 정보없음</span><div class="gauge"><div style="width:0%"></div></div></div></div></div>
+<h2 class="sec">S-6 주요 종목</h2><div class="grid2"><div class="card "><h4>🇰🇷 시총 상위 상승 (11/30 종가 기준)</h4><div class="tw"><table><thead><tr><th>순위</th><th>종목</th><th>등락률</th><th>핵심이슈</th></tr></thead><tbody><tr><td>1</td><td>SK스퀘어</td><td><span class='up'>▲12.08%</span></td><td>반도체 랠리</td></tr><tr><td>2</td><td>삼성전기</td><td><span class='up'>▲11.45%</span></td><td>반도체·AI 부품</td></tr><tr><td>3</td><td>SK하이닉스</td><td><span class='up'>▲11.44%</span></td><td>외국인 1.37조 순매수</td></tr><tr><td>4</td><td>삼성생명</td><td><span class='up'>▲11.04%</span></td><td>증안펀드·금융</td></tr><tr><td>5</td><td>SK</td><td><span class='up'>▲10.48%</span></td><td>지주·하이닉스 연동</td></tr><tr><td>6</td><td>효성중공업</td><td><span class='up'>▲9.92%</span></td><td>전력설비</td></tr><tr><td>7</td><td>LS ELECTRIC</td><td><span class='up'>▲8.13%</span></td><td>전력설비</td></tr><tr><td>8</td><td>삼성전자</td><td><span class='up'>▲7.04%</span></td><td>외국인 9,484억 순매수</td></tr><tr><td>9</td><td>두산에너빌리티</td><td><span class='up'>▲6.61%</span></td><td>원전·가스터빈</td></tr><tr><td>10</td><td>삼성물산</td><td><span class='up'>▲6.56%</span></td><td></td></tr></tbody></table></div><p class='src'>[인베스팅닷컴(인포스탁데일리)] 하락 TOP·거래대금 TOP: 정보없음</p></div><div class="card "><h4>🇺🇸 주요 상승 (11/30)</h4><div class="tw"><table><thead><tr><th>순위</th><th>종목</th><th>등락률</th><th>핵심이슈</th></tr></thead><tbody><tr><td>1</td><td>앤트로픽(ANT)</td><td><span class='up'>▲15.86%</span></td><td>최고가 마감</td></tr><tr><td>2</td><td>팔로알토(PANW)</td><td><span class='up'>▲10.1%</span></td><td>사이버보안 랠리</td></tr><tr><td>3</td><td>IREN</td><td><span class='up'>▲9.40%</span></td><td>AI 인프라 매수</td></tr><tr><td>4</td><td>코어위브</td><td><span class='up'>▲8.63%</span></td><td>대출 초과수요</td></tr><tr><td>5</td><td>크라우드스트라이크</td><td><span class='up'>▲8.3%</span></td><td>사이버보안</td></tr><tr><td>6</td><td>알파벳</td><td><span class='up'>▲7%대</span></td><td>AI 반등·MS 추천</td></tr><tr><td>7</td><td>마이크론</td><td><span class='up'>▲6.73%</span></td><td>메모리</td></tr><tr><td>8</td><td>네비우스</td><td><span class='up'>▲6.56%</span></td><td>AI 인프라</td></tr><tr><td>9</td><td>샌디스크</td><td><span class='up'>▲5.24%</span></td><td>AI 스토리지</td></tr><tr><td>10</td><td>브로드컴</td><td><span class='up'>▲3.83%</span></td><td>MS 매수 추천</td></tr></tbody></table></div><p class='src'>[데일리안·StockAnalysis·Motley Fool·굿모닝경제·진일보] 하락 TOP: 정보없음</p></div></div>
+<h2 class="sec">S-7 미국 빅테크 16</h2><div class="bgrid"><div class="bcard"><div class="bh"><b>NVIDIA</b> <span class="wcode">NVDA</span></div><div class="num up">▲ 1.37%</div><div class="btxt">젠슨 황 복귀로 지난주 20% 가까이 급등 후 +1.37%. 12/1 하원 비공개·12/3 상원 공개 청문회 예정</div></div>
+<div class="bcard"><div class="bh"><b>Micron</b> <span class="wcode">MU</span></div><div class="num up">▲ 6.73%</div><div class="btxt">+6.73% — 필라델피아 반도체지수 +2.74% 견인</div></div>
+<div class="bcard"><div class="bh"><b>AMD</b> <span class="wcode">AMD</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>Broadcom</b> <span class="wcode">AVGO</span></div><div class="num up">▲ 3.83%</div><div class="btxt">+3.83%, 모건스탠리 'Fresh Money Buy List' 편입</div></div>
+<div class="bcard"><div class="bh"><b>Applied Materials</b> <span class="wcode">AMAT</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>Lam Research</b> <span class="wcode">LRCX</span></div><div class="num flat">정보없음</div><div class="btxt">모건스탠리 매수 추천 목록 편입(등락률 정보없음)</div></div>
+<div class="bcard"><div class="bh"><b>ASML</b> <span class="wcode">ASML</span></div><div class="num flat">정보없음</div><div class="btxt">모건스탠리 매수 추천 목록 편입(등락률 정보없음)</div></div>
+<div class="bcard"><div class="bh"><b>Microsoft</b> <span class="wcode">MSFT</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>Amazon</b> <span class="wcode">AMZN</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>SanDisk</b> <span class="wcode">SNDK</span></div><div class="num up">▲ 5.24%</div><div class="btxt">+5.24% — AI 인프라주 동반 강세</div></div>
+<div class="bcard"><div class="bh"><b>Meta</b> <span class="wcode">META</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>Tesla</b> <span class="wcode">TSLA</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>Moderna</b> <span class="wcode">MRNA</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>Pfizer</b> <span class="wcode">PFE</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>SpaceX</b> <span class="wcode">-</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div>
+<div class="bcard"><div class="bh"><b>Rocket Lab</b> <span class="wcode">RKLB</span></div><div class="num flat">정보없음</div><div class="btxt">정보없음</div></div></div>
+<h2 class="sec">S-8 수급 분석</h2><div class="grid2">
+<div class="card "><h4>🇰🇷 국내</h4><ul class='plain'><li>12/1 오전 9시30분대: 외국인 +1,139억원, 개인 +1,645억원, <b>기관 -3,268억원</b> <span class='src'>[스페셜타임스]</span></li><li>11/30: 외국인 정규장 +2조8,952억원(잠정 3조1,736억원) — 전기·전자 2조6,774억원으로 90% 이상 <span class='src'>[이슈온]</span></li><li>모건스탠리: 올해 외국인 200조원 이상 순유출 — 반전 여부가 회복 핵심 <span class='src'>[스페셜타임스]</span></li></ul></div>
+<div class="card "><h4>🇺🇸 미국</h4><ul class='plain'><li>모건스탠리: 헤지펀드·기관 위험 축소 후 투자심리 지표 2018년 12월 이후 최저 <span class='src'>[월요신문]</span></li><li>톰 리: 기관 헤지펀드도 위험을 줄인 상태 <span class='src'>[토큰포스트]</span></li><li>세부 기관 포지션 데이터: 정보없음</li></ul></div>
+</div>
+<h2 class="sec">S-9 기술적 분석</h2><div class="grid2">
+<div class="card "><h4>🇰🇷 코스피/코스닥</h4><p class='num'>코스피 지지 4,300 / 저항 5,600~5,850</p><p>4,300: 윤석모(삼성증권)·황승택(하나증권) 센터장 제시 바닥. 5,600~5,850: 대신증권 1차 반등 목표. 모건스탠리 3~6개월 밴드 4,000~6,500 <span class='src'>[네이트·EBN·재경일보]</span></p><p>거래량: 11/30 외국인 대량 매수·사이드카 발동 등 변동성 확대 국면. RSI·이동평균은 실시간 확인 불가</p></div>
+<div class="card "><h4>🇺🇸 S&P500/나스닥</h4><p class='num'>S&P500 지지 정보없음 / 저항 8,000(MS 연말 목표, 도달 불확실)</p><p>11/20 조정 국면 진입 후 7,300대 회복. 직전 주 +5.6%로 약세장 영역에서 이탈 <span class='src'>[블록미디어·TokenPost]</span></p><p>RSI·이동평균은 실시간 확인 불가 — 상세 분석은 technical-signal-analyzer로 연계 가능</p></div>
+</div>
+<h2 class="sec">S-10 심층분석 (요청 주제)</h2>
+<div class="deep">
+<h4>① 증안펀드(증권시장안정펀드) 정리</h4>
+<table class="kv"><tbody>
+<tr><th>무엇</th><td>증시 급락 시 금융권이 공동 출자한 자금으로 주식을 사들여 수급과 투자심리를 안정시키는 제도 <span class="src">[네이트]</span></td></tr>
+<tr><th>11/30 결정</th><td>금융위 이억원 위원장 주재 '금융권 시장안정 긴급 점검회의' — 2020년 약정한 <b>10조7,600억원 납입을 즉시 개시</b> <span class="src">[이데일리·네이트]</span></td></tr>
+<tr><th>증액</th><td>현재의 2배 가까운 <b>20조원대</b> 확대 방안 거론(시장 관측 20~40조원), 출자기관 건전성·유동성 규제 완화 검토 <span class="src">[네이트·한국경제]</span></td></tr>
+<tr><th>집행</th><td>필요 시 납입을 요청하는 캐피털콜 방식. <b>발동 기준은 '미정'</b>, 투입 여부는 F4가 결정. 코스피·코스닥 추종 ETF 매수 방식이 점쳐짐 <span class="src">[이데일리·파이낸셜뉴스·네이트]</span></td></tr>
+<tr><th>시장 반응</th><td>11/27 코스닥 8%↑·코스피 4%↑ → 11/30 코스피 +6.21% 5,221.17로 5거래일 만에 5,000 회복 <span class="src">[한국경제·네이트]</span></td></tr>
+<tr><th>한계</th><td>규모가 시총의 약 0.3% — "지수를 끌어올릴 장기 동력 아냐". 자본시장연구원: 대만 국안기금은 가동 후에도 11/20 지수가 가동 결정일 대비 9.2% 낮아 '가동만으로 지속 안정 기대 어렵다' <span class="src">[네이트·KCMI]</span></td></tr>
+<tr><th>역사</th><td>1990 증안기금 → 2003(4,000억)·2008(5,015억)·2020(10조7,600억, 반등으로 사실상 미집행) <span class="src">[이코노미스트]</span></td></tr>
+<tr><th>체크포인트</th><td>① 발동 기준 공표 ② 증액 규모 확정 ③ 실제 매수 시점. 모건스탠리는 "코로나 때보다 시총이 3배 커져 규모도 더 커질 것"으로 봄 <span class="src">[재경일보]</span></td></tr>
+</tbody></table>
+</div>
+<div class="deep">
+<h4>② "엔비디아가 AI 속도를 줄인다"는데 나스닥은 왜 올랐나</h4>
+<p><b>먼저 '속도조절'의 실체</b> — 두 가지가 섞여 있습니다.</p>
+<ul class="plain">
+<li><b>엔비디아의 'AI 투자 속도 조절'</b>: 젠슨 황 공백기(11/12 사임)에 엔비디아가 AI 기업 투자 심사 강화를 발표. 황 CEO 복귀(이사회 만장일치) 발표 때도 투자·금융보증 방침 변경은 언급하지 않음 → 오픈AI 등 자금 지원 향방이 관심 <span class="src">[ZDNet]</span></li>
+<li><b>앤트로픽 아모데이의 'AI 개발 속도조절론'</b>: 9/12 에세이에 이어 최근 재차 촉구 — 오히려 사이버보안주 급등의 배경으로 거론 <span class="src">[TokenPost]</span></li>
+</ul>
+<p><b>그런데도 11/30 나스닥 +1.45%였던 이유</b></p>
+<ol class="ten">
+<li><b>낙폭과대 저가매수</b>: 11월 나스닥 -3.8% 조정으로 가격 매력이 생겼다는 인식 <span class="src">[연합뉴스(네이트)]</span></li>
+<li><b>반등 주역은 엔비디아가 아닌 '나머지'</b>: 엔비디아 +1.37%에 그친 반면 앤트로픽 +15.86%, 알파벳 7%대, 마이크론 +6.73%, 브로드컴 +3.83% <span class="src">[데일리안·진일보]</span></li>
+<li><b>AI 인프라 수요 신호</b>: 코어위브 대출 모집 초과수요, 컴퓨트 임대료 상승 보도 → 코어위브 +8.63%, IREN +9.4% <span class="src">[한국경제·Motley Fool]</span></li>
+<li><b>사이버보안 랠리</b>: 앤트로픽 AI의 암호 약점 발견 보도로 팔로알토 +10.1% <span class="src">[StockAnalysis]</span></li>
+<li><b>월가 강세론</b>: 모건스탠리 "다음 강세장 시작", 브로드컴·TSMC·ASML·램리서치·알파벳 매수 추천 <span class="src">[파이낸셜뉴스]</span></li>
+<li><b>경기 지표 견조</b>: 시카고 PMI 57.4로 예상(55.0) 상회 <span class="src">[Eurasia Biz News]</span></li>
+</ol>
+<p><b>반대 시각</b>: 직전 주 반등이 소비재 등 비AI 업종으로 확산하면서 기술주 추세 회복에는 의문이 남고, 이번 주 엔비디아 의회 규제 논의·AI 반도체 실적이 핵심 변수(키움증권) <span class="src">[네이트]</span>. 12/9 FOMC 인상이 약 95% 반영된 점도 부담 <span class="src">[Options Oracle]</span>.</p>
+</div>
+<div class="deep">
+<h4>③ "11월 바닥 → 12월 회복?" 전문가 입장 정리</h4>
+<p class="note">(본문 약 1,900자 — 5,000자 이내)</p>
+<p><b>1. 바닥론의 근거 — "이익은 늘었는데 주가는 반토막"</b><br>
+증권가가 반등에 무게를 두는 핵심 근거는 기업이익과 주가의 괴리입니다. 윤석모 삼성증권 리서치센터장은 12개월 예상이익 기준 PER이 3.6배로 역사상 가장 낮다고 했고, 모건스탠리도 11/25 기준 선행 PER 3.0배(평균 9.2배)·PBR 0.87배로 역사적 저평가라고 평가했습니다. 박연주 미래에셋증권 AI리서치센터장은 수급 요인에 따른 하락 폭이 과도하다는 점을 들었습니다. 외국인 7개월 누적 순매도가 시총의 4.5%로 2008년 1월 극단과 같아 매도 여력이 소진 국면이라는 분석도 나왔습니다. <span class="src">[이투데이(네이트)·스페셜타임스·메디컬투데이]</span></p>
+<p><b>2. 바닥 레벨</b><br>
+윤석모(삼성증권)·황승택(하나증권) 센터장은 4,300선을 저점으로, 윤창용 신한투자증권 센터장은 4,500선 안팎을 기본 하단으로 봤습니다. <span class="src">[네이트]</span></p>
+<p><b>3. 12월 밴드와 연말 목표</b><br>
+KB증권 4,300~6,200, 키움증권 4,600~6,000을 제시했고, 대신증권은 월초 변동성 이후 5,600~5,850을 1차 목표로 잡았습니다. 이경민 대신증권 연구원은 "주요 불확실성을 순차적으로 해소하며 반등하는 흐름"을 예상했습니다. 연말 예상치는 삼성증권 5,000~6,000, 한국투자증권 5,500~6,000, 현대차·한화투자증권 5,500입니다. <span class="src">[EBN(네이트)·이투데이]</span></p>
+<p><b>4. 월가의 시각</b><br>
+마이크 윌슨(모건스탠리)은 "12월 FOMC가 바닥 전 마지막 허들"이라고 했고, 11/30 보고서에서는 "다음 강세장이 시작되고 있다"며 매수를 권했습니다. 톰 리(펀드스트랫)는 하락이 거의 끝났다며 연말 반등을, 맥스 케트너(HSBC)는 "투매가 지나갔으니 비중을 늘려야 한다"고 했습니다. 씨티는 연준이 12월에 올리더라도 내년엔 내릴 수밖에 없다고 봤습니다. <span class="src">[CNBC·파이낸셜뉴스·토큰포스트·블루밍비트]</span></p>
+<p><b>5. 반등 타이밍 — "12월 중순 이후"</b><br>
+월가·여의도는 12월 초 FOMC에서 연준이 긴축 속도 조절 신호를 보내야 바닥을 다질 수 있고, 진짜 반등은 수급 꼬임이 풀리는 12월 중순 이후로 봅니다. 1928년 이후 산타랠리 상승분의 80%가 12/14 이후에 집중됐다는 통계도 근거입니다. 국내 수급 측면에서는 증안펀드 가동 준비와 삼성전자·SK하이닉스의 대규모 주주환원이 공백을 메울 것이란 분석입니다. <span class="src">[블루밍비트·메디컬투데이]</span></p>
+<p><b>6. 신중론 — 낙관은 10명 중 4명뿐</b><br>
+주요 증권사 리서치센터장 10명 중 산타랠리 가능성을 높게 본 사람은 4명뿐이었습니다. 저평가엔 공감하지만 미국 금리와 AI 투자 불확실성을 넘을 계기가 필요하다는 판단입니다. 김동원 KB증권 리서치본부장은 "미국 물가·금리 부담 완화와 이익 추정치 유지를 확인해야 한다"고 했습니다. 모건스탠리도 코스피 목표를 9,000→7,000으로 낮추며 회복은 V자보다 단계적일 것으로 봤습니다. 시장이 12/9 25bp 인상을 약 95% 반영하고 있고, 채권시장에선 12월 이후 추가 인상 베팅도 늘고 있습니다. <span class="src">[이투데이·스페셜타임스·Options Oracle·Longbridge]</span></p>
+<p><b>7. 종합 판단(조건부)</b><br>
+· <b>기본 시나리오</b>: 12/4 고용·12/9 FOMC를 소화하는 월초엔 변동성, 중순 이후 단계적 반등 시도. 바닥 신호(증안펀드·밸류에이션·외국인 매도 소진)는 상당히 갖춰졌다는 쪽이 다수입니다.<br>
+· <b>상향 조건</b>: FOMC '비둘기파적 인상'(25bp + 속도조절 시사), 젠슨 황 청문회 무난 통과, 외국인 순매수 지속.<br>
+· <b>하향 조건</b>: 50bp 인상 또는 1월 연속 인상 확정, 엔비디아 수출통제 강화, AI 자금조달 불안 재점화 → 4,300~4,500 재시험 가능.<br>
+· "11월 바닥·12월 회복"은 <b>확정이 아닌 가능성이 높아진 단계</b>로 보는 것이 전문가 다수 입장에 가깝습니다. 분할 접근을 권하는 목소리가 많습니다. <span class="src">[이투데이]</span></p>
+</div>
+<div class="deep">
+<h4>④ 월가 · 모건스탠리 · 한국경제 뉴스 각 10선(+α)</h4>
+<div class="grid3 tens">
+<div class="card"><h4>🗽 월가</h4><ol class="ten"><li>3대 지수 일제히 상승: 다우 50,823.73(+0.10%), S&P500 7,344.73(+0.65%), 나스닥 24,479.21(+1.45%) <span class='src'>[뉴스핌·글로벌경제신문]</span></li><li>그래도 11월 월간으로는 다우 -1.8%, S&P500 -3.1%, 나스닥 -3.8% 하락 — AI 수익성 우려·엔비디아 경영 불확실성·금리 인상 전망 <span class='src'>[연합뉴스(네이트)]</span></li><li>직전 주(추수감사절 주간) S&P500 +5.6%로 2025년 4월 이후 최대 주간 상승 <span class='src'>[네이트·Options Oracle]</span></li><li>앤트로픽 +15.86% 최고가, 알파벳 7%대 급등이 AI 반등 주도 <span class='src'>[데일리안·서울경제]</span></li><li>마이크론 +6.73%, 브로드컴 +3.83% → 필라델피아 반도체지수 +2.74% <span class='src'>[진일보(연합)]</span></li><li>AI 인프라주 동반 급등: 코어위브 +8.63%, 네비우스 +6.56%, 샌디스크 +5.24%, IREN +9.40% <span class='src'>[굿모닝경제·Motley Fool]</span></li><li>사이버보안 랠리: 팔로알토 +10.1%, 크라우드스트라이크 +8.3% — 앤트로픽 AI 암호 약점 발견 보도·RSA 루머(미검증) <span class='src'>[StockAnalysis·Startup Fortune]</span></li><li>12/9 FOMC 25bp 인상 확률 약 95% 반영, 1월 연속 인상까지 가격에 반영 — 연준은 블랙아웃 기간 <span class='src'>[Options Oracle·Investing.com]</span></li><li>10년물 4.94%(11/27)→4.96%, 달러지수 104.19로 약 20개월 고점권·엔화 159.68엔 <span class='src'>[Rapunzl·글로벌이코노믹]</span></li><li>시카고 PMI 57.4(예상 55.0) — RSM 조셉 브루수엘라스 "인플레 약 4%, 12월·3월(어쩌면 1월) 인상 예상" <span class='src'>[Eurasia Business News]</span></li><li>펀드스트랫 톰 리 "하락은 거의 끝났거나 이미 끝", 내년 S&P500 두 자릿수 상승 가능 <span class='src'>[토큰포스트]</span></li><li>이번 주 일정: 12/1 ISM 제조업, 12/1 젠슨 황 하원 비공개·12/3 상원 공개 청문회, 12/4 11월 고용, 마벨·세일즈포스 실적 <span class='src'>[Options Oracle·ZDNet]</span></li></ol></div>
+<div class="card"><h4>🏦 모건스탠리</h4><ol class="ten"><li>마이크 윌슨 팀 "강세장의 다음 국면이 시작되고 있다 — 지금은 과정을 믿고 들어갈 때" <span class='src'>[파이낸셜뉴스·Unusual Whales]</span></li><li>연준은 시장 기대만큼 금리를 올리지 않을 것 — 금융여건이 이미 2022년 수준으로 긴축 <span class='src'>[파이낸셜뉴스]</span></li><li>Fresh Money Buy List 10종목 추가(전부 비중확대): 브로드컴·TSMC·ASML·시게이트·램리서치·알파벳·로우스·블룸에너지·Hut 8 등 <span class='src'>[Unusual Whales]</span></li><li>S&P500 내년 목표 8,700 — 월가 평균 상회, 기업이익 14% 증가 전망 <span class='src'>[블록미디어·월요신문]</span></li><li>자체 투자심리 지표가 2018년 12월 이후 최저 — 주가엔 이익 감소까지 반영 <span class='src'>[월요신문]</span></li><li>11/18 CNBC: "12월 FOMC가 바닥 전 마지막 허들", 앤트로픽 IPO발 자금조달 부담은 대부분 반영 <span class='src'>[CNBC]</span></li><li>코스피 내년 말 기본 목표 9,000→7,000 하향, '비중확대'는 유지 <span class='src'>[스페셜타임스]</span></li><li>코스피 향후 3~6개월 4,000~6,500 범위, 강세 시 9,000 — V자보다 단계적 회복 <span class='src'>[재경일보]</span></li><li>코스피 12개월 선행 PER 3.0배(역사 평균 9.2배), PBR 0.87배 — 역사적 저평가 <span class='src'>[스페셜타임스]</span></li><li>증안펀드: 코로나 때보다 시총이 3배 이상 커진 만큼 규모가 당시를 웃돌 것 / 올해 외국인 200조원+ 순유출 반전이 관건 <span class='src'>[재경일보·스페셜타임스]</span></li><li>(참고) MS 이코노미스트팀 2027 전망: 연준이 12월·1월·3월 인상해 4.5~4.75%까지 <span class='src'>[ChainCatcher, 11/20경]</span></li></ol></div>
+<div class="card"><h4>📰 한국경제신문</h4><ol class="ten"><li>증안펀드 투입 초읽기…코스피 5200선 탈환 — 펀드 증액 기대에 6.2% 급등, 삼전 7%·하이닉스 11.4% (11/30)</li><li>[단독] 코스피 다시 급락하자…정부 '증안펀드' 확대 나섰다 — 20조~40조 확대 관측 (11/25)</li><li>'증안펀드 증액' 기대에 코스닥 8% 넘게 급등, 외국인·기관 2조원 넘게 순매수 (11/27)</li><li>"폭락장 끝난 줄 알았는데"…코스피 급등에 숨은 '함정' (11/27)</li><li>11월 수출 역대 최대치 경신…반도체가 또 일냈다 — 1,216.4억달러(+100.2%) (12/1)</li><li>반도체가 절반 넘게 벌었다…수출 첫 1조달러 '새 역사' — 독일·미국·중국 이어 세계 4번째 (12/1)</li><li>'더 담을걸 그랬나'…삼전닉스 4거래일 연속 상승 — 코어위브 대출 초과수요·수출 호조 (12/1)</li><li>"HBM 가격 150% 올린다"…삼성전자, 실적·주주환원 쌍끌이 기대(KB증권) (12/1)</li><li>"삼성전자 다시 담아라"…증권사들이 꼽은 12월 유망주 — 반도체 분할매수 + 바이오·방산·로봇·고배당 바벨 전략 (11/27~28)</li><li>전력기기주 급락 배경엔 미국 데이터센터 규제 강화 우려 — LS ELECTRIC 등 52주 고점 대비 60~70%대 하락 (11월, 한경코리아마켓)</li></ol><p class="src">[출처: hankyung.com 각 기사]</p></div>
+</div>
+</div>
+<div class="deep">
+<h4>⑤ 두산에너빌리티 오늘 호재 — 주가 반영 여부</h4>
+<table class="kv"><tbody>
+<tr><th>호재</th><td><b>고양창릉 가스복합발전소 EPC 수주</b>(SNT 컨소시엄, 두산 지분 약 5,400억원, 500MW급·2029년 12월 완공 목표). 이로써 올해 가스복합 건설 6건·누적 약 4조3,700억원. 앞서 2월 가스터빈·발전기 공급, 5월 장기서비스 계약도 체결 <span class="src">[경남신문, 12/1 08:41]</span></td></tr>
+<tr><th>주가 흐름</th><td>11/30 종가 46,800원(+6.61%) → 12/1 09:34 47,950원(+2.46%) → 10시대 캡처 <b>49,000원(+4.70%)</b>. 4거래일 연속 상승, 5만원선 재진입 시도 <span class="src">[CBC뉴스·사용자 캡처]</span></td></tr>
+<tr><th>상대 성과</th><td>같은 시각 코스피 +1.72% 대비 약 +3%p 초과 상승 → 개장 전 보도된 수주가 <b>장중 상당 부분 반영되는 중</b>으로 해석 가능(계산값)</td></tr>
+<tr><th>규모 감각</th><td>지분 5,400억원은 시가총액 약 30조원(47,100원 기준 30.2조) 대비 약 1.8% 수준(계산값) — 단건으로 실적 전망을 크게 바꾸긴 어려운 규모. 가스터빈 본품은 2월에 이미 계약된 건이라 '추가분'은 EPC <span class="src">[다음금융·경남신문]</span></td></tr>
+<tr><th>주의</th><td>11/30 급등(+6.61%)은 확인된 개별 호재 없이 시장 전반 반등 영향이었음 <span class="src">[재경일보]</span>. 52주 고점 139,200원 대비 여전히 -65% 수준 <span class="src">[중앙이코노미뉴스]</span></td></tr>
+<tr><th>판단</th><td><b>부분 반영(진행 중)</b> — 뉴스 + 원전·전력주 반등 + 지수 상승이 겹친 결과로 보이며, 수주 단독 효과를 분리하기는 어렵습니다. 추가 반영 여부는 ① 5만원 돌파·안착 ② 외국인·기관 수급 ③ 원전·가스터빈 신규 수주 지속에 달려 있습니다 <span class="src">[CBC뉴스]</span></td></tr>
+</tbody></table>
+</div>
+</div>
+
+<div id="tab-watchlist" class="tab-content">
+<h2 class="sec">W-1 워치리스트 종목 현황 (42종목)</h2>
+<p class="sub">시세: 12/1 오전 10시대 사용자 캡처(미국 종목은 11/30 종가). 뉴스 미확인 종목은 '내용없음'. 캡처의 '관심종목1' 그룹에 보이는 기아는 기존 확정 리스트(2026-09-18 제외) 기준으로 제외했습니다.</p>
+<h3 class="wsec">반도체</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">삼성전자</span> <span class="wcode">005930</span></div>
+<div class="wprice num">193,500원 <span class="up">▲ 0.94%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11월 반도체 수출 629.8억달러(+264.9%) 월간 역대 최대 — 장중 상승폭 확대 요인 <span class="src">[산업통상부·한국경제]</span></li><li><span class="tag pos">▲ 호재</span> KB증권 "HBM 가격 150% 인상, 실적·주주환원 쌍끌이" 기대 리포트 <span class="src">[한국경제]</span></li><li><span class="tag pos">▲ 호재</span> 11/30 외국인 9,484억원 순매수, +7.04% 19만1,700원 마감 <span class="src">[이슈온]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">삼성전자우</span> <span class="wcode">005935</span></div>
+<div class="wprice num">157,400원 <span class="up">▲ 0.96%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 삼성전자 올해 주주환원 90~110조원 추진, 잔여 55~75조원 방식·규모는 내년 1월 결정(보통·우선 공통 회사 이슈) <span class="src">[톱스타뉴스]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">SK하이닉스</span> <span class="wcode">000660</span></div>
+<div class="wprice num">1,280,000원 <span class="up">▲ 3.48%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> MSCI 신흥국지수 비중 4.49%→4.61% 상향, 12/1부터 적용 <span class="src">[헤럴드경제]</span></li><li><span class="tag pos">▲ 호재</span> 3분기 배당 주당 2만원(총 14.1조원) 12월 지급·100조원 주주환원 재확인 <span class="src">[헤럴드경제·아이뉴스24]</span></li><li><span class="tag pos">▲ 호재</span> 11/30 외국인 1조3,741억원 순매수, +11.44% 123만7,000원 마감 <span class="src">[이슈온]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">HPSP</span> <span class="wcode">403870</span></div>
+<div class="wprice num">42,650원 <span class="up">▲ 0.12%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">GST</span> <span class="wcode">083450</span></div>
+<div class="wprice num">46,450원 <span class="up">▲ 2.54%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+</div>
+<h3 class="wsec">원자력·전력·건설</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">두산에너빌리티</span> <span class="wcode">034020</span></div>
+<div class="wprice num">49,000원 <span class="up">▲ 4.70%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 고양창릉 가스복합발전소 EPC 수주(지분 약 5,400억원) — 올해 가스복합 6건·누적 약 4.37조원 (12/1 08:41 보도) <span class="src">[경남신문]</span></li><li><span class="tag pos">▲ 호재</span> 11/30 +6.61% 4만6,800원 마감, 12/1 4거래일 연속 상승·5만원 재도전 <span class="src">[CBC뉴스]</span></li><li><span class="tag neu">• 중립</span> 11/30 급등은 공시 외 확인된 별도 호재 없음(시장 전반 반등 영향) <span class="src">[재경일보]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">LS ELECTRIC</span> <span class="wcode">010120</span></div>
+<div class="wprice num">137,800원 <span class="up">▲ 4.71%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/30 +8.13% 13만1,600원 마감 <span class="src">[비건뉴스]</span></li><li><span class="tag pos">▲ 호재</span> 3분기 영업이익 2,335억원(+131.7% YoY) 분기 최대 <span class="src">[한국경제·잡포스트]</span></li><li><span class="tag neg">▼ 악재</span> 11월 미국 데이터센터 규제 강화 우려로 전력기기주 급락 — 52주 고점 대비 약 66% 하락 <span class="src">[한국경제]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">지엔씨에너지</span> <span class="wcode">119850</span></div>
+<div class="wprice num">31,950원 <span class="up">▲ 3.90%</span></div></div><ul class="news"><li class="none">내용없음 (급등 사유 미확인)</li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">현대건설</span> <span class="wcode">000720</span></div>
+<div class="wprice num">76,600원 <span class="up">▲ 1.32%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> DS투자증권 신규 커버리지 '매수', 목표가 9만4,000원 — 데이터센터 20건 수행 <span class="src">[네이트(원문 DS투자증권)]</span></li><li><span class="tag neg">▼ 악재</span> 신한투자증권 목표가 14만→13만원: 대미 원전 수익화 시점 불확실(11/2) <span class="src">[재경일보]</span></li><li><span class="tag neu">• 중립</span> 강태호 DS투자증권 연구원 "수주와 주가 방향은 원전 본계약이 결정" <span class="src">[네이트]</span></li></ul></div>
+</div>
+<h3 class="wsec">조선</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">LS</span> <span class="wcode">006260</span></div>
+<div class="wprice num">189,850원 <span class="up">▲ 3.97%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/27 +8.33% 16만7,700원 반등 <span class="src">[다음금융]</span></li><li><span class="tag neg">▼ 악재</span> 11/25 광통신·전선 관련주 급락 속 -8.47% <span class="src">[CBC뉴스]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">한국카본</span> <span class="wcode">017960</span></div>
+<div class="wprice num">13,950원 <span class="up">▲ 3.79%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/27 조선 기자재주 반등 속 +8.99% <span class="src">[이투데이]</span></li><li><span class="tag neg">▼ 악재</span> 그럼에도 11월 누적 -12.06% — 중국 경쟁·선가 둔화 부담 <span class="src">[이투데이]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">대한조선</span> <span class="wcode">439260</span></div>
+<div class="wprice num">40,050원 <span class="up">▲ 3.49%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/27 애프터마켓 +5.94%, 11/30 애프터마켓 +1.04% <span class="src">[CBC뉴스]</span></li><li><span class="tag neu">• 중립</span> 조선업 전반: 수주 증가에도 중국과 경쟁 심화·선가 둔화·한미 협력 성과 지연이 부담 <span class="src">[이투데이]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">한화오션</span> <span class="wcode">042660</span></div>
+<div class="wprice num">49,000원 <span class="up">▲ 5.60%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 올해 VLCC 24척 포함 47건·약 85.4억달러 수주(연간 목표의 85%) <span class="src">[이코노미사이언스·뉴스웨이]</span></li><li><span class="tag pos">▲ 호재</span> 11/30 애프터마켓 +4.26% 4만6,550원 <span class="src">[CBC뉴스]</span></li><li><span class="tag neg">▼ 악재</span> 11월 누적 -10.70% (11/27 기준) <span class="src">[이투데이]</span></li></ul></div>
+</div>
+<h3 class="wsec">로봇·물류</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">삼현</span> <span class="wcode">437730</span></div>
+<div class="wprice num">69,500원 <span class="up">▲ 1.02%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 삼성전자 자체 휴머노이드 공개 기대에 11/30 장중 +17% <span class="src">[뉴스핌]</span></li><li><span class="tag pos">▲ 호재</span> H사 통풍시트용 모터·PCBA 협력사 선정(11/30) <span class="src">[뉴스핌]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">현대무벡스</span> <span class="wcode">319400</span></div>
+<div class="wprice num">19,610원 <span class="up">▲ 0.56%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 로봇 테마 기관 매수세 속 11/27 +5.05% <span class="src">[재경일보]</span></li><li><span class="tag neg">▼ 악재</span> 현대엘리베이터 보유지분 PRS 처분 진행(처분기간 11/16~12/15) — 수급 부담 요인 <span class="src">[블로터]</span></li></ul></div>
+</div>
+<h3 class="wsec">배터리</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">엘앤에프</span> <span class="wcode">066970</span></div>
+<div class="wprice num">76,700원 <span class="up">▲ 2.40%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 북미 ESS 기대감에 2차전지주 급등 — 11/27 +12.01% 7만3,700원 <span class="src">[한국경제]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">한중엔시에스</span> <span class="wcode">107640</span></div>
+<div class="wprice num">35,400원 <span class="up">▲ 2.16%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> ESS 수냉식 열관리로 경영혁신 대상 수상 <span class="src">[더벨(알파스퀘어 경유)]</span></li></ul></div>
+</div>
+<h3 class="wsec">통신·RF·통신부품</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">SK텔레콤</span> <span class="wcode">017670</span></div>
+<div class="wprice num">67,400원 <span class="flat">0.00%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/30 +3.37% 6만7,400원 마감 <span class="src">[한국경제]</span></li><li><span class="tag neu">• 중립</span> 앤트로픽 초기 투자자 — 앤트로픽 11/30 +15.86% 최고가(지분가치), 단 상장 당일엔 차익매물로 -8%대 경험 <span class="src">[한국경제·서울경제]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">성호전자</span> <span class="wcode">043260</span></div>
+<div class="wprice num">26,100원 <span class="up">▲ 0.19%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> AI 데이터센터 광통신 랠리에 11/18 장중 +14~17% <span class="src">[핀포인트뉴스·와이드경제]</span></li><li><span class="tag neg">▼ 악재</span> 11/25 광통신주 일제 급락, -10.71% <span class="src">[CBC뉴스]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">RF머트리얼즈</span> <span class="wcode">327260</span></div>
+<div class="wprice num">30,650원 <span class="down">▼ 3.01%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 우주용 전력반도체 국산화·광통신 수혜 기대에 11/18 +10%대 <span class="src">[와이드경제]</span></li><li><span class="tag neg">▼ 악재</span> 11/25 광통신주 급락 속 -10.02% <span class="src">[CBC뉴스]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">RFHIC</span> <span class="wcode">218410</span></div>
+<div class="wprice num">71,600원 <span class="down">▼ 1.10%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/27 장중 +9.67% 6만5,800원(3분기 영업이익 217억원) <span class="src">[잡포스트]</span></li><li><span class="tag neg">▼ 악재</span> 11/25 광통신·RF주 급락 속 -8.39% <span class="src">[CBC뉴스]</span></li></ul></div>
+</div>
+<h3 class="wsec">금융</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">KB금융</span> <span class="wcode">105560</span></div>
+<div class="wprice num">151,400원 <span class="up">▲ 4.13%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 12/1 장중 시가총액 상위 종목 중 삼성생명과 함께 강세 <span class="src">[스페셜타임스]</span></li><li><span class="tag pos">▲ 호재</span> 증권사 12월 전략: KB금융 등 고배당주로 변동성 방어 제안 <span class="src">[한국경제]</span></li><li><span class="tag neu">• 중립</span> 11/30 +0.28% 강보합, 자회사 조건부자본증권 발행 정정공시 <span class="src">[재경일보]</span></li></ul></div>
+</div>
+<h3 class="wsec">방산</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">한화에어로스페이스</span> <span class="wcode">012450</span></div>
+<div class="wprice num">693,000원 <span class="up">▲ 2.06%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 방사청과 1,700억원 규모 K9용 155mm 탄도수정신관 개발 계약(~2032) <span class="src">[글로벌이코노믹]</span></li><li><span class="tag pos">▲ 호재</span> 기관 7거래일 연속 순매수(11/30 기준) <span class="src">[뉴스핌]</span></li><li><span class="tag neg">▼ 악재</span> 3분기 연결 영업이익 4,520억원(-46.2%), 방산 수주잔고 전분기 대비 약 3.4조원 감소 <span class="src">[뉴스저널리즘·사노]</span></li></ul></div>
+</div>
+<h3 class="wsec">자동차·가전</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">현대차</span> <span class="wcode">005380</span></div>
+<div class="wprice num">281,750원 <span class="down">▼ 0.09%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/30 +4.83% 28만2,000원 마감 <span class="src">[인베스팅닷컴(인포스탁)]</span></li><li><span class="tag neu">• 중립</span> 12/1 장 초반 -1.51%까지 밀린 뒤 보합권 <span class="src">[아시아뉴스통신]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">현대차2우B</span> <span class="wcode">005387</span></div>
+<div class="wprice num">148,300원 <span class="down">▼ 2.75%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">LG전자</span> <span class="wcode">066570</span></div>
+<div class="wprice num">153,100원 <span class="down">▼ 0.91%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+</div>
+<h3 class="wsec">바이오</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">에이비엘바이오</span> <span class="wcode">298380</span></div>
+<div class="wprice num">50,300원 <span class="up">▲ 1.00%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/27 항암 신약주 급등 속 +27.3% 4만7,050원 <span class="src">[메디코파마]</span></li><li><span class="tag pos">▲ 호재</span> 교보증권 목표가 12만원·매수 유지 <span class="src">[핀포인트뉴스]</span></li><li><span class="tag neu">• 중립</span> 핵심 변수: 토베시미그 BLA·그랩바디-B 추가 기술수출·지바스토미그 임상3상 <span class="src">[핀포인트뉴스]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">리가켐바이오</span> <span class="wcode">141080</span></div>
+<div class="wprice num">67,900원 <span class="down">▼ 1.88%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 11/27 항암 신약주 급등 속 +21.9% 6만9,100원 <span class="src">[메디코파마]</span></li><li><span class="tag neg">▼ 악재</span> iM증권 목표가 22만→18만원(11/25), 12월 학회 데이터·기술 재이전 주목 <span class="src">[네이트(쿠키뉴스)]</span></li><li><span class="tag neg">▼ 악재</span> 하나증권 목표가 22만→14만원, 3분기 매출 -65%(11/16) <span class="src">[아주경제]</span></li></ul></div>
+</div>
+<h3 class="wsec">한국 ETF</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">KODEX 코리아배당성장</span> <span class="wcode">211900</span></div>
+<div class="wprice num">24,795원 <span class="up">▲ 0.55%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">TIGER 코리아밸류업</span> <span class="wcode">496080</span></div>
+<div class="wprice num">25,410원 <span class="up">▲ 1.60%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">TIGER 배당성장</span> <span class="wcode">211560</span></div>
+<div class="wprice num">31,020원 <span class="up">▲ 0.29%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">KODEX 배당가치</span> <span class="wcode">325020</span></div>
+<div class="wprice num">25,135원 <span class="up">▲ 0.74%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+</div>
+<h3 class="wsec">미국 주식</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">IonQ</span> <span class="wcode">IONQ</span></div>
+<div class="wprice num">$26.26 <span class="up">▲ 5.17%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 3분기 매출 1억7,380만달러(+336% YoY), SkyWater 인수 효과 <span class="src">[SEC 8-K·Foreign Policy Journal]</span></li><li><span class="tag neu">• 중립</span> 선행 매출 약 12배로 5년 밸류에이션 저점권, 2027년 용량 매진 언급 <span class="src">[Foreign Policy Journal]</span></li><li><span class="tag neg">▼ 악재</span> 양자컴퓨팅주 올해 동반 급락 — IonQ 연초 대비 -44% <span class="src">[24/7 Wall St.]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">Rigetti</span> <span class="wcode">RGTI</span></div>
+<div class="wprice num">$8.91 <span class="up">▲ 4.45%</span></div></div><div class="warn">⚠ 캡처가 $8.91인 반면 24/7 Wall St.(11/30)는 11/27 종가를 $16.09로 표기 — 차이가 커서 확인 필요(캡처값 사용)</div><ul class="news"><li><span class="tag neu">• 중립</span> 영국 Riverlane에 1,500만달러 투자 발표(11/30 8-K) <span class="src">[SEC 8-K]</span></li><li><span class="tag neg">▼ 악재</span> 연초 대비 -61.49%, 1개월 -31.21%, 매출 컨센서스 절반 이상 미달 <span class="src">[24/7 Wall St.]</span></li><li><span class="tag pos">▲ 호재</span> 일부 애널리스트 '매수' 유지 — 인도 C-DAC 시스템 인수검수가 관건 <span class="src">[24/7 Wall St.]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">IREN</span> <span class="wcode">IREN</span></div>
+<div class="wprice num">$14.89 <span class="up">▲ 9.40%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> AI 인프라 섹터 매수세·컴퓨트 임대료 상승 보도에 +9.40%, 거래량 평균 대비 +84% <span class="src">[The Motley Fool]</span></li><li><span class="tag neg">▼ 악재</span> 최근 한 달 주가 반토막(데이터센터 반발·규제 우려) <span class="src">[The Motley Fool]</span></li><li><span class="tag neu">• 중립</span> 당일 상승은 회사 고유 뉴스보다 낙폭 회복 성격 <span class="src">[The Motley Fool]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">MP Materials</span> <span class="wcode">MP</span></div>
+<div class="wprice num">$37.14 <span class="up">▲ 3.71%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 태국, 미얀마 희토류 광산향 채굴 화학품 차단 추진 → 공급 충격 기대 <span class="src">[24/7 Wall St.]</span></li><li><span class="tag pos">▲ 호재</span> GM 마그넷 인증 완료, 4분기부터 판매 매출 개시 <span class="src">[24/7 Wall St.]</span></li><li><span class="tag neg">▼ 악재</span> Canaccord 목표가 82→70달러 하향(11/9) <span class="src">[MarketBeat]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">Planet Labs PBC</span> <span class="wcode">PL</span></div>
+<div class="wprice num">$11.75 <span class="up">▲ 4.91%</span></div></div><ul class="news"><li class="none">내용없음 (급등 사유 미확인)</li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">Palo Alto Networks</span> <span class="wcode">PANW</span></div>
+<div class="wprice num">$403.96 <span class="up">▲ 10.14%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 앤트로픽 AI가 (양자내성) 암호의 약점을 찾았다는 보도에 사이버보안주 급등 — PANW +10.1% <span class="src">[StockAnalysis]</span></li><li><span class="tag neu">• 중립</span> RSA-2048 해독 루머는 공개 입증 없음(미검증) <span class="src">[Startup Fortune]</span></li><li><span class="tag neu">• 중립</span> 회사 고유 뉴스는 없음 <span class="src">[MLQ.ai(CNBC 인용)]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">Fortinet</span> <span class="wcode">FTNT</span></div>
+<div class="wprice num">$144.42 <span class="up">▲ 3.54%</span></div></div><ul class="news"><li><span class="tag pos">▲ 호재</span> 사이버보안 업종 동반 랠리, +3.5% 마감 <span class="src">[StockAnalysis]</span></li></ul></div>
+</div>
+<h3 class="wsec">미국 ETF</h3><div class="wgrid">
+<div class="wcard"><div class="whead"><div><span class="wname">VOO</span> <span class="wcode">VOO</span></div>
+<div class="wprice num">$672.84 <span class="up">▲ 0.46%</span></div></div><ul class="news"><li><span class="tag neu">• 중립</span> 추종지수 S&P500 11/30 +0.65%, 11월 월간 -3.1% <span class="src">[SBS·연합뉴스]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">QQQM</span> <span class="wcode">QQQM</span></div>
+<div class="wprice num">$270.85 <span class="up">▲ 1.04%</span></div></div><ul class="news"><li><span class="tag neu">• 중립</span> 나스닥 +1.45% — AI 관련주 저가매수 유입 <span class="src">[뉴스핌·연합뉴스]</span></li></ul></div>
+<div class="wcard"><div class="whead"><div><span class="wname">SCHD</span> <span class="wcode">SCHD</span></div>
+<div class="wprice num">$35.44 <span class="down">▼ 0.64%</span></div></div><ul class="news"><li class="none">내용없음</li></ul></div>
+</div>
+</div>
+
+<footer>
+<p><b>주요 출처</b>: 사용자 캡처(지수·환율·원자재·금리·워치리스트 시세), 한국은행, 산업통상부, 한국경제, 이데일리, 네이트(서울신문·이투데이·연합 등), 파이낸셜뉴스, 재경일보, 이슈온, 헤럴드경제, ZDNet Korea, 아주경제, 뉴스핌, CBC뉴스, 경남신문, EBN, 메디컬투데이, 블루밍비트, 스페셜타임스, 월요신문, 블록미디어, 글로벌이코노믹, 데일리안, 진일보, 굿모닝경제, CNBC, Unusual Whales, Options Oracle, Investing.com, Longbridge, Kalkine, Rapunzl, Eurasia Business News, StockAnalysis, Startup Fortune, The Motley Fool, 24/7 Wall St., MarketBeat, SEC EDGAR, 자본시장연구원(KCMI) 등.</p>
+<p>본 보고서는 웹 검색 기반 정보 정리이며 실시간 시세가 아닙니다. 투자 권유가 아니며, 투자 판단과 책임은 투자자 본인에게 있습니다. 표기 규칙: 수치 미확인 = '정보없음', 워치리스트 뉴스 미확인 = '내용없음'. '(계산값)' 표시는 공개 수치로 직접 계산한 값입니다.</p>
+</footer>
+</div><script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: document.querySelector('.tab-bar').offsetTop, behavior: 'instant'});
+}
+</script></body></html>
